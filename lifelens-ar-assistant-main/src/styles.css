@@ -1,0 +1,167 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-emergency: var(--emergency);
+  --color-emergency-foreground: var(--emergency-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: "Fraunces", "Source Serif Pro", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Clean clinical canvas */
+  --background: oklch(0.995 0.003 90);
+  --foreground: oklch(0.18 0.04 250);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 250);
+
+  /* Primary: deep medical navy/blue (Mayo-inspired) */
+  --primary: oklch(0.42 0.16 255);
+  --primary-foreground: oklch(0.99 0.005 90);
+
+  /* Secondary: warm cream (Zocdoc-inspired) */
+  --secondary: oklch(0.965 0.035 90);
+  --secondary-foreground: oklch(0.2 0.04 250);
+
+  --muted: oklch(0.96 0.008 250);
+  --muted-foreground: oklch(0.5 0.03 250);
+
+  --accent: oklch(0.92 0.07 85);
+  --accent-foreground: oklch(0.2 0.04 250);
+
+  /* Emergency: medical red */
+  --emergency: oklch(0.62 0.22 25);
+  --emergency-foreground: oklch(0.99 0.005 90);
+
+  --success: oklch(0.62 0.15 155);
+  --success-foreground: oklch(0.99 0.005 90);
+
+  --warning: oklch(0.82 0.16 80);
+  --warning-foreground: oklch(0.2 0.04 250);
+
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.99 0.005 90);
+
+  --border: oklch(0.9 0.01 250);
+  --input: oklch(0.94 0.01 250);
+  --ring: oklch(0.42 0.16 255);
+
+  /* Custom design tokens */
+  --gradient-hero: radial-gradient(ellipse at top left, oklch(0.96 0.04 85) 0%, oklch(0.995 0.003 90) 60%);
+  --gradient-emergency: linear-gradient(135deg, oklch(0.62 0.22 25), oklch(0.55 0.22 15));
+  --gradient-primary: linear-gradient(135deg, oklch(0.42 0.16 255), oklch(0.32 0.14 260));
+  --gradient-card: linear-gradient(160deg, oklch(1 0 0), oklch(0.98 0.008 90));
+  --gradient-cream: linear-gradient(180deg, oklch(0.97 0.035 85), oklch(0.99 0.015 85));
+
+  --shadow-glow-primary: 0 10px 40px -10px oklch(0.42 0.16 255 / 35%);
+  --shadow-glow-emergency: 0 10px 40px -10px oklch(0.62 0.22 25 / 45%);
+  --shadow-elevated: 0 24px 60px -24px oklch(0.18 0.04 250 / 18%), 0 0 0 1px oklch(0.18 0.04 250 / 4%);
+  --shadow-soft: 0 8px 30px -12px oklch(0.18 0.04 250 / 12%);
+
+  --grid-pattern: linear-gradient(oklch(0.42 0.16 255 / 5%) 1px, transparent 1px),
+                  linear-gradient(90deg, oklch(0.42 0.16 255 / 5%) 1px, transparent 1px);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .bg-hero { background: var(--gradient-hero); }
+  .bg-emergency-gradient { background: var(--gradient-emergency); }
+  .bg-primary-gradient { background: var(--gradient-primary); }
+  .bg-card-gradient { background: var(--gradient-card); }
+  .bg-cream { background: var(--gradient-cream); }
+  .shadow-glow-primary { box-shadow: var(--shadow-glow-primary); }
+  .shadow-glow-emergency { box-shadow: var(--shadow-glow-emergency); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .bg-grid {
+    background-image: var(--grid-pattern);
+    background-size: 48px 48px;
+  }
+  .glass {
+    background: oklch(1 0 0 / 75%);
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.18 0.04 250 / 8%);
+  }
+  .text-glow-primary { color: var(--primary); }
+  .text-glow-emergency { color: var(--emergency); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.animate-pulse-ring { animation: pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+.animate-scanline { animation: scanline 3s linear infinite; }
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.15); }
+  40% { transform: scale(0.95); }
+  60% { transform: scale(1.1); }
+}
+.animate-heartbeat { animation: heartbeat 1.2s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
